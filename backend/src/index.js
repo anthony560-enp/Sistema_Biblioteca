@@ -1,0 +1,31 @@
+import express from 'express';
+import pool from './config/db.js';
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Permite que Express entienda cuerpos en formato JSON
+app.use(express.json());
+
+app.get('/api/health', async (req, res) => {
+    try {
+        const resultado = await pool.query('SELECT NOW()');
+
+        res.status(200).json({
+            ok: true,
+            mensaje: 'Servidor y base de datos conectados correctamente',
+            hora_bd: resultado.rows[0].now,
+        });
+    } catch (error) {
+        console.error('Error al conectar con PostgreSQL:', error.message);
+
+        res.status(500).json({
+            ok: false,
+            mensaje: 'Error al conectar con la base de datos',
+        });
+    }
+});
+
+app.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}/api/health`);
+});
