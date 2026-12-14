@@ -13,22 +13,22 @@ export const obtenerAnaqueles = async (req, res) => {
     }
 };
 
-// POST api/anaqueles
+// POST /api/anaqueles
 export const crearAnaquel = async (req, res) => {
     const { codigo, descripcion } = req.body;
 
     if (!codigo || !codigo.trim()) {
-        return res.status(400).json({ mensaje: 'El campo código es obligatorio' })
+        return res.status(400).json({ mensaje: 'El campo codigo es obligatorio' })
     }
 
     try {
         const resultado = await pool.query(
             'INSERT INTO anaqueles (codigo, descripcion) VALUES ($1, $2) RETURNING *',
-            [codigo.trim(), descripcion || null]
+            [codigo.trim(), descripcion?.trim() || null]
         );
         res.status(201).json(resultado.rows[0]);
     } catch (error) {
-        if (error.code == '23505') {
+        if (error.code === '23505') {
             return res.status(409).json({ mensaje: 'Ya existe un anaquel con ese código' });
         }
         console.error('Error al crear el anaquel:', error.message);
@@ -48,7 +48,7 @@ export const actualizarAnaquel = async (req, res) => {
     try {
         const resultado = await pool.query(
             'UPDATE anaqueles SET codigo = $1, descripcion = $2 WHERE id_anaquel = $3 RETURNING *',
-            [codigo.trim(), descripcion || null, id]
+            [codigo.trim(), descripcion?.trim() || null, id]
         );
 
         if (resultado.rowCount === 0) {
@@ -61,6 +61,6 @@ export const actualizarAnaquel = async (req, res) => {
             return res.status(409).json({ mensaje: 'Ya existe otro anaquel con ese código' });
         }
         console.error('Error al actualizar el anaquel:', error.message);
-        res.status(500).json({ mensaje: 'Error interno al actualiza el anaquel' });
+        res.status(500).json({ mensaje: 'Error interno al actualizar el anaquel' });
     }
 };

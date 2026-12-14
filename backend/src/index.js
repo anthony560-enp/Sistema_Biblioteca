@@ -1,6 +1,7 @@
 import express from 'express';
 import pool from './config/db.js';
 import anaquelesRoutes from './routes/anaqueles.routes.js';
+import nivelesRoutes from './routes/niveles.routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 // Permite que Express entienda cuerpos en formato JSON
 app.use(express.json());
 app.use('/api/anaqueles', anaquelesRoutes);
+app.use('/api/niveles', nivelesRoutes);
 
 app.get('/api/health', async (req, res) => {
     try {
