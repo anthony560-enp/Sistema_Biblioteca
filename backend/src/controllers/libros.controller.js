@@ -1,6 +1,6 @@
 import pool from '../config/db.js'
 
-// GET /api/libros o /api/libros?q'soledad'
+// GET /api/libros | ?q=soledad
 export const obtenerLibros = async (req, res) => {
     const { q } = req.query;
 
