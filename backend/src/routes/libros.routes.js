@@ -5,14 +5,14 @@ import {
     crearLibro,
     actualizarLibro,
     eliminarLibro,
-} from '../controllers/libros.controller.js'
+} from '../controllers/libros.controller.js';
 
-const router = Router()
+const router = Router();
 
-router.get('/', obtenerLibros)
-router.get('/:id', obtenerLibroPorId)
-router.post('/', crearLibro)
-router.put('/:id', actualizarLibro)
-router.delete('/:id', eliminarLibro)
+router.get('/', obtenerLibros);
+router.get('/:id', obtenerLibroPorId);
+router.post('/', crearLibro);
+router.put('/:id', actualizarLibro);
+router.delete('/:id', eliminarLibro);
 
 export default router;

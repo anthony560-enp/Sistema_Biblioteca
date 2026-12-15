@@ -3,6 +3,7 @@ import pool from './config/db.js';
 import anaquelesRoutes from './routes/anaqueles.routes.js';
 import nivelesRoutes from './routes/niveles.routes.js';
 import librosRoutes from './routes/libros.routes.js';
+import ejemplaresRoutes from './routes/ejemplares.routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,7 +12,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use('/api/anaqueles', anaquelesRoutes);
 app.use('/api/niveles', nivelesRoutes);
-app.use('/api/libros', librosRoutes)
+app.use('/api/libros', librosRoutes);
+app.use('/api/ejemplares', ejemplaresRoutes);
 
 app.get('/api/health', async (req, res) => {
     try {

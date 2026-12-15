@@ -33,7 +33,7 @@ export const obtenerLibroPorId = async (req, res) => {
     try {
         const resultado = await pool.query('SELECT * FROM libros WHERE id_libro = $1', [id]);
         if (resultado.rowCount === 0) {
-            return res.status(404).json({ mensaje: 'Libro no encontrado' })
+            return res.status(404).json({ mensaje: 'Libro no encontrado' });
         }
         res.status(200).json(resultado.rows[0]);
     } catch (error) {
@@ -43,7 +43,7 @@ export const obtenerLibroPorId = async (req, res) => {
 };
 
 
-// POST api/libros
+// POST /api/libros
 export const crearLibro = async (req, res) => {
     const { titulo, isbn_10, isbn_13, subtitulo, autores, categoria, 
         descripcion, anio_publicacion, editorial, no_paginas, edicion } = req.body;
@@ -72,7 +72,7 @@ export const crearLibro = async (req, res) => {
             return res.status(409).json({ mensaje: 'Ya existe un libro con el mismo ISBN' });
         }
         console.error('Error al crear el libro:', error.message);
-        res.status(500).json({ mensaje: 'Error interno al crear el libro' })
+        res.status(500).json({ mensaje: 'Error interno al crear el libro' });
     }
 };
 

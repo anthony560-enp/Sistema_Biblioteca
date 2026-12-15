@@ -4,7 +4,7 @@ import {
     crearNivel,
     actualizarNivel,
     eliminarNivel,
-} from '../controllers/niveles.controller.js'
+} from '../controllers/niveles.controller.js';
 
 const router = Router();
 

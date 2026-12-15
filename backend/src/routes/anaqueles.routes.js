@@ -3,7 +3,7 @@ import {
     obtenerAnaqueles,
     crearAnaquel,
     actualizarAnaquel,
-} from '../controllers/anaqueles.controller.js'
+} from '../controllers/anaqueles.controller.js';
 
 const router = Router();
 
