@@ -17,14 +17,14 @@ export const obtenerAnaqueles = async (req, res) => {
 export const crearAnaquel = async (req, res) => {
     const { codigo, descripcion } = req.body;
 
-    if (!codigo || !codigo.trim()) {
+    if (!codigo || !codigo.trim() || !descripcion?.trim()) {
         return res.status(400).json({ mensaje: 'El campo codigo es obligatorio' })
     }
 
     try {
         const resultado = await pool.query(
             'INSERT INTO anaqueles (codigo, descripcion) VALUES ($1, $2) RETURNING *',
-            [codigo.trim(), descripcion?.trim() || null]
+            [codigo.trim(), descripcion.trim()]
         );
         res.status(201).json(resultado.rows[0]);
     } catch (error) {
@@ -41,14 +41,14 @@ export const actualizarAnaquel = async (req, res) => {
     const { id } = req.params;
     const { codigo, descripcion } = req.body;
 
-    if (!codigo || !codigo.trim()) {
+    if (!codigo || !codigo.trim() || !descripcion?.trim()) {
         return res.status(400).json({ mensaje: 'El campo código es obligatorio' });
     }
 
     try {
         const resultado = await pool.query(
             'UPDATE anaqueles SET codigo = $1, descripcion = $2 WHERE id_anaquel = $3 RETURNING *',
-            [codigo.trim(), descripcion?.trim() || null, id]
+            [codigo.trim(), descripcion.trim(), id]
         );
 
         if (resultado.rowCount === 0) {
