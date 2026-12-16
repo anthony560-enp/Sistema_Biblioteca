@@ -59,7 +59,7 @@ export const obtenerEjemplarPorId = async (req, res) => {
         const resultado = await pool.query(
             `${CONSULTA_BASE_EJEMPLARES} WHERE e.id_ejemplar = $1`,
             [id]
-        )
+        );
         if (resultado.rowCount === 0) {
             return res.status(404).json({ mensaje: 'Ejemplar no encontrado'});
         }
