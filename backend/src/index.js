@@ -6,6 +6,7 @@ import librosRoutes from './routes/libros.routes.js';
 import ejemplaresRoutes from './routes/ejemplares.routes.js';
 import configuracionesRoutes from './routes/configuraciones.routes.js';
 import usuariosRoutes from './routes/usuarios.routes.js';
+import authRoutes from './routes/auth.routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,6 +19,7 @@ app.use('/api/libros', librosRoutes);
 app.use('/api/ejemplares', ejemplaresRoutes);
 app.use('/api/configuraciones', configuracionesRoutes);
 app.use('/api/usuarios', usuariosRoutes);
+app.use('/api/auth', authRoutes);
 
 app.get('/api/health', async (req, res) => {
     try {
