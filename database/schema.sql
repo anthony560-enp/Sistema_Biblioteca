@@ -34,7 +34,9 @@ CREATE TABLE IF NOT EXISTS usuarios(
     rol VARCHAR(20) NOT NULL CHECK (rol IN ('administrador', 'encargado', 'lector')),
     estado VARCHAR(20) NOT NULL DEFAULT 'activo' CHECK (estado IN ('activo', 'inactivo')),
     clave VARCHAR(255) NOT NULL,
-    cambiar_clave BOOLEAN NOT NULL DEFAULT TRUE
+    cambiar_clave BOOLEAN NOT NULL DEFAULT TRUE,
+    token_recuperacion VARCHAR(255),
+    token_expiracion TIMESTAMPTZ
 );
 
 CREATE TABLE IF NOT EXISTS niveles(
