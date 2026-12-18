@@ -39,3 +39,23 @@ INSERT INTO prestamos (lector_id, atendido_por_id, fecha_limite) VALUES
 -- 8. Detalle del préstamo (fecha_devolucion y recibido_por_id quedan en NULL porque aún no se devuelve)
 INSERT INTO detalle_prestamos (prestamo_id, ejemplar_id, observaciones) VALUES
     (1, 1, 'Entregado en buen estado.');
+
+INSERT INTO detalle_prestamos (prestamo_id, ejemplar_id, observaciones) VALUES
+    (1, 2, 'Entregado en buen estado.');
+
+-- Muestra el detalle_prestamo separado por cada ejemplar
+SELECT
+  p.id_prestamo,
+  CONCAT_WS(' ', lector.nombre, lector.ap_paterno, lector.ap_materno) AS nombre_lector,
+  e.id_ejemplar,
+  l.titulo AS libro
+FROM detalle_prestamos AS dp
+INNER JOIN prestamos AS p
+  ON dp.prestamo_id = p.id_prestamo
+INNER JOIN usuarios AS lector
+  ON p.lector_id = lector.id_usuario
+INNER JOIN ejemplares AS e
+  ON dp.ejemplar_id = e.id_ejemplar
+INNER JOIN libros AS l
+  ON e.libro_id = l.id_libro
+WHERE dp.fecha_devolucion IS NULL;

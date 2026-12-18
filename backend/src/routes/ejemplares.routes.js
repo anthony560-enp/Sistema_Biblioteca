@@ -14,7 +14,7 @@ const router = Router();
 router.get('/', obtenerEjemplares);
 router.get('/:id', obtenerEjemplarPorId);
 
-// // Rutas protegidas: requieren sesión activa y rol de personal
+// Rutas protegidas: requieren sesión activa y rol de personal
 router.use(verificarToken);
 
 router.post('/', permitirRoles('administrador', 'encargado'), crearEjemplar);

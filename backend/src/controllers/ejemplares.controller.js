@@ -65,7 +65,7 @@ export const obtenerEjemplarPorId = async (req, res) => {
         }
         res.status(200).json(resultado.rows[0]);
     } catch (error) {
-        console.error('Error al obtener el ejemplar', error.message);
+        console.error('Error al obtener el ejemplar:', error.message);
         res.status(500).json({ mensaje: 'Error interno al consultar el ejemplar' });
     }
 };
@@ -130,7 +130,7 @@ export const actualizarEjemplar = async (req, res) => {
         if (error.code === '23514') {
             return res.status(400).json({ mensaje: 'El campo estado_fisico no es válido'})
         }
-        console.error('Error al actualizar el ejemplar', error.message);
+        console.error('Error al actualizar el ejemplar:', error.message);
         res.status(500).json({ mensaje: 'Error interno al actualizar el ejemplar'})
     }
 };

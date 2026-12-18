@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS prestamos(
     lector_id INT NOT NULL REFERENCES usuarios(id_usuario),
     atendido_por_id INT NOT NULL REFERENCES usuarios(id_usuario),
     fecha_prestamo TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    fecha_limite DATE NOT NULL
+    fecha_limite DATE NOT NULL,
+    renovaciones SMALLINT NOT NULL DEFAULT 0 CHECK (renovaciones >= 0);
 );
 
 CREATE TABLE IF NOT EXISTS detalle_prestamos(
@@ -76,5 +77,6 @@ CREATE TABLE IF NOT EXISTS detalle_prestamos(
 CREATE TABLE IF NOT EXISTS configuraciones(
     id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
     dia_prestamo SMALLINT NOT NULL DEFAULT 7 CHECK (dia_prestamo > 0),
-    max_libros_lector SMALLINT NOT NULL DEFAULT 6 CHECK (max_libros_lector > 0)
+    max_libros_lector SMALLINT NOT NULL DEFAULT 6 CHECK (max_libros_lector > 0),
+    max_renovaciones SMALLINT NOT NULL DEFAULT 1 CHECK (max_renovaciones >= 0)
 );
