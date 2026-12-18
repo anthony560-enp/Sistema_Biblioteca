@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import pool from './config/db.js';
 import anaquelesRoutes from './routes/anaqueles.routes.js';
 import nivelesRoutes from './routes/niveles.routes.js';
@@ -11,6 +12,12 @@ import prestamosRoutes from './routes/prestamos.routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(cors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // Permite que Express entienda cuerpos en formato JSON
 app.use(express.json());
