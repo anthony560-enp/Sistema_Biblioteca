@@ -1,78 +1,156 @@
-import { useQuery } from '@tanstack/react-query'
-import { CheckCircle2, Loader2, XCircle } from 'lucide-react'
-import { toast } from 'sonner'
-import { getApiErrorMessage } from './lib/api'
-import { checkApiHealth } from './services/healthService'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import {
+  ProtectedRoute,
+  PublicOnlyRoute,
+} from './components/auth/RouteGuards'
+import { AppLayout } from './components/layout/AppLayout'
+import { useAuth } from './context/AuthContext'
+import { getDefaultRouteByRole } from './lib/routes'
+import { LoginPage } from './pages/auth/LoginPage'
+import { OlvideClavePage } from './pages/auth/OlvideClavePage'
+import { RestablecerClavePage } from './pages/auth/RestablecerClavePage'
+import { PerfilPage } from './pages/perfil/PerfilPage'
+import { PlaceholderPage } from './pages/PlaceholderPage'
+
+function RootRedirect() {
+  const { usuario, isAuthenticated, isLoading } = useAuth()
+
+  if (isLoading) return null
+
+  if (!isAuthenticated || !usuario) {
+    return <Navigate to="/login" replace />
+  }
+
+  if (usuario.cambiar_clave) {
+    return <Navigate to="/perfil" replace />
+  }
+
+  return <Navigate to={getDefaultRouteByRole(usuario.rol)} replace />
+}
 
 export function App() {
-  const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['health'],
-    queryFn: checkApiHealth,
-  })
-
   return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-sm border border-slate-200 p-8 space-y-4">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-slate-800">
-            Sistema de Biblioteca
-          </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Verificación de conexión con el Backend
-          </p>
-        </div>
+    <Routes>
+      <Route path="/" element={<RootRedirect />} />
 
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
-          {isLoading && (
-            <div className="flex items-center gap-2 text-slate-600">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Consultando /api/health...</span>
-            </div>
-          )}
+      {/* Rutas públicas (solo sin sesión activa) */}
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/olvide-clave" element={<OlvideClavePage />} />
+        <Route path="/restablecer-clave" element={<RestablecerClavePage />} />
+      </Route>
 
-          {isError && (
-            <div className="space-y-2 text-red-600">
-              <div className="flex items-center gap-2 font-medium">
-                <XCircle className="h-4 w-4 shrink-0" />
-                <span>Sin conexión con el Backend</span>
-              </div>
-              <p className="text-xs text-red-500">
-                {getApiErrorMessage(error)}
-              </p>
-            </div>
-          )}
+      {/* Perfil accesible para todos los roles, incluso con cambiar_clave pendiente */}
+      <Route element={<ProtectedRoute allowPasswordChangePending />}>
+        <Route element={<AppLayout />}>
+          <Route path="/perfil" element={<PerfilPage />} />
+        </Route>
+      </Route>
 
-          {!isLoading && !isError && (
-            <div className="space-y-2 text-emerald-700">
-              <div className="flex items-center gap-2 font-medium">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>Backend conectado correctamente</span>
-              </div>
-              <pre className="text-xs bg-white border border-slate-200 rounded p-2 overflow-x-auto text-slate-700">
-                {JSON.stringify(data, null, 2)}
-              </pre>
-            </div>
-          )}
-        </div>
+      {/* Rutas de operación: administrador y encargado */}
+      <Route
+        element={
+          <ProtectedRoute allowedRoles={['administrador', 'encargado']} />
+        }
+      >
+        <Route element={<AppLayout />}>
+          <Route
+            path="/dashboard"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 6"
+                titulo="Dashboard de Estadísticas"
+                descripcion="Métricas generales de préstamos, inventario y actividad de la biblioteca."
+              />
+            }
+          />
+          <Route
+            path="/prestamos"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 5"
+                titulo="Préstamos, Devoluciones y Renovaciones"
+                descripcion="Mostrador para registro multi-ejemplar, devoluciones y renovaciones."
+              />
+            }
+          />
+          <Route
+            path="/libros"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 3"
+                titulo="Libros y Ejemplares"
+                descripcion="Gestión del catálogo bibliográfico e inventario físico por estado."
+              />
+            }
+          />
+          <Route
+            path="/anaqueles"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 3"
+                titulo="Anaqueles y Niveles"
+                descripcion="Organización física de ubicaciones dentro de la biblioteca."
+              />
+            }
+          />
+          <Route
+            path="/usuarios"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 4"
+                titulo="Usuarios y Lectores"
+                descripcion="Administración de cuentas y consulta de lectores registrados."
+              />
+            }
+          />
+        </Route>
+      </Route>
 
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => refetch()}
-            className="flex-1 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 cursor-pointer"
-          >
-            Reintentar
-          </button>
-          <button
-            type="button"
-            onClick={() => toast.success('Notificaciones listas')}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
-          >
-            Probar toast
-          </button>
-        </div>
-      </div>
-    </main>
+      {/* Rutas exclusivas de administrador */}
+      <Route element={<ProtectedRoute allowedRoles={['administrador']} />}>
+        <Route element={<AppLayout />}>
+          <Route
+            path="/configuraciones"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 4"
+                titulo="Configuraciones Globales"
+                descripcion="Parámetros del sistema: días de préstamo, máximo de libros y renovaciones."
+              />
+            }
+          />
+        </Route>
+      </Route>
+
+      {/* Rutas de autoservicio para lectores */}
+      <Route element={<ProtectedRoute allowedRoles={['lector']} />}>
+        <Route element={<AppLayout />}>
+          <Route
+            path="/catalogo"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 3"
+                titulo="Catálogo Disponible"
+                descripcion="Consulta los libros y ejemplares disponibles en la biblioteca."
+              />
+            }
+          />
+          <Route
+            path="/mis-prestamos"
+            element={
+              <PlaceholderPage
+                modulo="Módulo 5"
+                titulo="Mis Préstamos"
+                descripcion="Consulta tus préstamos activos, vencimientos y renovaciones disponibles."
+              />
+            }
+          />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 

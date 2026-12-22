@@ -20,14 +20,22 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
+    const requestUrl = axios.isAxiosError(error) ? (error.config?.url ?? ''): ''
+    const esErrorDeCredenciales = 
+    requestUrl.includes('/auth/login') ||
+    requestUrl.includes('/auth/cambiar-clave')
+
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      !esErrorDeCredenciales
+    ) {
       authStorage.clearToken()
 
       if (window.location.pathname !== '/login') {
         window.location.href = '/login'
       }
     }
-
     return Promise.reject(error)
   },
 )
