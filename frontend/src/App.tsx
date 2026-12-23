@@ -11,6 +11,7 @@ import { OlvideClavePage } from './pages/auth/OlvideClavePage'
 import { RestablecerClavePage } from './pages/auth/RestablecerClavePage'
 import { PerfilPage } from './pages/perfil/PerfilPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { AnaquelesPage } from './pages/ubicacion/AnaquelesPage'
 
 function RootRedirect() {
   const { usuario, isAuthenticated, isLoading } = useAuth()
@@ -84,16 +85,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="/anaqueles"
-            element={
-              <PlaceholderPage
-                modulo="Módulo 3"
-                titulo="Anaqueles y Niveles"
-                descripcion="Organización física de ubicaciones dentro de la biblioteca."
-              />
-            }
-          />
+          <Route path="/anaqueles" element={<AnaquelesPage />} />
           <Route
             path="/usuarios"
             element={

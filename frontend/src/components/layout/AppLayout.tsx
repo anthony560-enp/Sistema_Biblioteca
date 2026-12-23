@@ -114,13 +114,13 @@ export function AppLayout() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-violet-950 text-violet-50 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-violet-900/80">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-white text-slate-900 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-lg bg-violet-600 text-white flex items-center justify-center">
               <BookOpen className="h-4 w-4" />
             </div>
             <span className="font-semibold tracking-tight text-sm">
@@ -148,8 +148,8 @@ export function AppLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-white text-slate-900'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-white text-violet-950 shadow-sm'
+                      : 'text-violet-200 hover:bg-violet-900/70 hover:text-white'
                   }`
                 }
               >
@@ -160,17 +160,17 @@ export function AppLayout() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-800 space-y-3">
+        <div className="p-4 border-t border-violet-900/80 space-y-3">
           <div className="px-1">
             <p className="text-sm font-medium text-white truncate">
               {nombreCorto}
             </p>
-            <p className="text-xs text-slate-400 capitalize">{usuario.rol}</p>
+            <p className="text-xs text-violet-300 capitalize">{usuario.rol}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800 hover:text-white cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 rounded-lg border border-violet-800 px-3 py-2 text-xs font-medium text-violet-100 hover:bg-violet-900 hover:text-white cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
             <span>Cerrar sesión</span>
@@ -194,7 +194,7 @@ export function AppLayout() {
             <span className="font-medium text-slate-800">{nombreCorto}</span>
           </div>
 
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 capitalize">
+          <span className="inline-flex items-center rounded-full bg-violet-50 px-3 py-1 text-xs font-medium text-violet-700 border border-violet-200 capitalize">
             {usuario.rol}
           </span>
         </header>
