@@ -72,24 +72,21 @@ export const obtenerEjemplarPorId = async (req, res) => {
 
 // POST /api/ejemplares
 export const crearEjemplar = async (req, res) => {
-    const {codigo_inventario, libro_id, estado_fisico, nivel_id} = req.body
+    const {libro_id, estado_fisico, nivel_id} = req.body
 
-    if (!codigo_inventario?.trim() || !libro_id || !estado_fisico?.trim() || !nivel_id) {
-        return res.status(400).json({ mensaje: 'Los campos codigo_inventario, libro_id, estado_fisico y nivel_id son obligatorios'});
+    if (!libro_id || !estado_fisico?.trim() || !nivel_id) {
+        return res.status(400).json({ mensaje: 'Los campos libro_id, estado_fisico y nivel_id son obligatorios'});
     }
     try {
         const resultado = await pool.query(
-            `INSERT INTO ejemplares (codigo_inventario, libro_id, estado_fisico, nivel_id) VALUES
-            ($1, $2, $3, $4) RETURNING *`,
-            [codigo_inventario.trim(), libro_id, estado_fisico?.trim(), nivel_id]
+            `INSERT INTO ejemplares (libro_id, estado_fisico, nivel_id) VALUES
+            ($1, $2, $3) RETURNING *`,
+            [libro_id, estado_fisico?.trim(), nivel_id]
         );
         res.status(201).json(resultado.rows[0]);
     } catch (error) {
         if (error.code === '23503') {
             return res.status(404).json({ mensaje: 'Libro o nivel inexistente' })
-        }
-        if (error.code === '23505') {
-            return res.status(409).json({ mensaje: 'El código ya existe'})
         }
         if (error.code === '23514') {
             return res.status(400).json({ mensaje: 'El campo estado_fisico no son válido'})
@@ -102,17 +99,17 @@ export const crearEjemplar = async (req, res) => {
 // PUT /api/ejemplares/:id
 export const actualizarEjemplar = async (req, res) => {
     const { id } = req.params;
-    const { codigo_inventario, libro_id, estado_fisico, nivel_id } = req.body;
+    const {libro_id, estado_fisico, nivel_id } = req.body;
     
-    if (!codigo_inventario?.trim() || !libro_id || !estado_fisico?.trim() || !nivel_id) {
-        return res.status(400).json({ mensaje: 'Los campos codigo_inventario, libro_id, estado_fisico y nivel_id son obligatorios'});
+    if (!libro_id || !estado_fisico?.trim() || !nivel_id) {
+        return res.status(400).json({ mensaje: 'Los campos libro_id, estado_fisico y nivel_id son obligatorios'});
     }
 
     try {
         const resultado = await pool.query(
-            `UPDATE ejemplares SET codigo_inventario = $1, libro_id = $2, estado_fisico = $3, 
-            nivel_id = $4 WHERE id_ejemplar = $5 RETURNING *`,
-            [codigo_inventario.trim(), libro_id, estado_fisico?.trim(), nivel_id, id]
+            `UPDATE ejemplares SET libro_id = $1, estado_fisico = $2, 
+            nivel_id = $3 WHERE id_ejemplar = $4 RETURNING *`,
+            [libro_id, estado_fisico?.trim(), nivel_id, id]
         );
 
         if (resultado.rowCount === 0) {
@@ -123,9 +120,6 @@ export const actualizarEjemplar = async (req, res) => {
     } catch (error) {
         if (error.code === '23503') {
             return res.status(404).json({ mensaje: 'Libro o nivel inexistente' })
-        }
-        if (error.code === '23505') {
-            return res.status(409).json({ mensaje: 'El código ya existe'})
         }
         if (error.code === '23514') {
             return res.status(400).json({ mensaje: 'El campo estado_fisico no es válido'})

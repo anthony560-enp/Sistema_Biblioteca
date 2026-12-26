@@ -203,7 +203,7 @@ export function AnaquelesPage() {
           Anaqueles y Niveles
         </h1>
         <p className="text-sm text-slate-500 mt-1">
-          Organiza las estanterías y repisas donde se resguardan los ejemplares
+          Organiza los anaqueles y niveles donde se resguardan los ejemplares
         </p>
       </div>
 
@@ -525,7 +525,7 @@ export function AnaquelesPage() {
 
                           <div className="px-4 py-2.5 border-t border-slate-100 bg-white flex items-center justify-between">
                             <span className="text-xs font-medium text-slate-500 group-hover:text-violet-700 transition-colors">
-                              Gestionar estantería →
+                              Gestionar anaquel →
                             </span>
                           </div>
                         </article>

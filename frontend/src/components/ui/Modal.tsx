@@ -6,13 +6,15 @@ interface ModalProps {
   onClose: () => void
   title: string
   children: ReactNode
-  maxWidth?: 'sm' | 'md' | 'lg'
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 }
 
 const MAX_WIDTH_CLASSES = {
   sm: 'max-w-sm',
   md: 'max-w-md',
   lg: 'max-w-lg',
+  xl: 'max-w-xl',
+  '2xl': 'max-w-2x1',
 }
 
 export function Modal({
@@ -52,7 +54,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            className="rounded-lg p-1 text-slate-400 hover:bg-violet-50 hover:text-violet-700 cursor-pointer"
             aria-label="Cerrar ventana"
           >
             <X className="h-5 w-5" />

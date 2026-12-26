@@ -12,6 +12,7 @@ import { RestablecerClavePage } from './pages/auth/RestablecerClavePage'
 import { PerfilPage } from './pages/perfil/PerfilPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { AnaquelesPage } from './pages/ubicacion/AnaquelesPage'
+import { LibrosPage } from './pages/catalogo/LibrosPage'
 
 function RootRedirect() {
   const { usuario, isAuthenticated, isLoading } = useAuth()
@@ -75,16 +76,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="/libros"
-            element={
-              <PlaceholderPage
-                modulo="Módulo 3"
-                titulo="Libros y Ejemplares"
-                descripcion="Gestión del catálogo bibliográfico e inventario físico por estado."
-              />
-            }
-          />
+          <Route path="/libros" element={<LibrosPage/>} />
           <Route path="/anaqueles" element={<AnaquelesPage />} />
           <Route
             path="/usuarios"
