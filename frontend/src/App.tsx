@@ -13,6 +13,7 @@ import { PerfilPage } from './pages/perfil/PerfilPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { AnaquelesPage } from './pages/ubicacion/AnaquelesPage'
 import { LibrosPage } from './pages/catalogo/LibrosPage'
+import { CatalogoPage } from './pages/catalogo/CatalogoPage'
 
 function RootRedirect() {
   const { usuario, isAuthenticated, isLoading } = useAuth()
@@ -110,16 +111,7 @@ export function App() {
       {/* Rutas de autoservicio para lectores */}
       <Route element={<ProtectedRoute allowedRoles={['lector']} />}>
         <Route element={<AppLayout />}>
-          <Route
-            path="/catalogo"
-            element={
-              <PlaceholderPage
-                modulo="Módulo 3"
-                titulo="Catálogo Disponible"
-                descripcion="Consulta los libros y ejemplares disponibles en la biblioteca."
-              />
-            }
-          />
+          <Route path="/catalogo" element={<CatalogoPage/>} />
           <Route
             path="/mis-prestamos"
             element={
