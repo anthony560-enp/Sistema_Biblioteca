@@ -217,14 +217,14 @@ export function LibrosPage() {
   const eliminandoEjemplar = eliminarEjemplarMutation.isPending
 
   // 4: HANDLERS DE GUARDADO Y ELIMINACIÓN
-  const handleGuardarLibro = async (_values: LibroFormValues) => {
+  const handleGuardarLibro = async (values: LibroFormValues) => {
     if (libroEditar) {
         await actualizarLibroMutation.mutateAsync({
             id: libroEditar.id_libro,
-            payload: _values,
+            payload: values,
         })
     } else {
-        await crearLibroMutation.mutateAsync(_values)
+        await crearLibroMutation.mutateAsync(values)
     }
   }
 
@@ -234,14 +234,14 @@ export function LibrosPage() {
     }
   }
 
-  const handleGuardarEjemplar = async (_values: EjemplarFormValues) => {
+  const handleGuardarEjemplar = async (values: EjemplarFormValues) => {
     if (ejemplarEditar) {
         await actualizarEjemplarMutation.mutateAsync({
             id: ejemplarEditar.id_ejemplar,
-            payload: _values,
+            payload: values,
         })
     } else {
-        await crearEjemplarMutation.mutateAsync(_values)
+        await crearEjemplarMutation.mutateAsync(values)
     }
   }
 
