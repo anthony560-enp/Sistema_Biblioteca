@@ -46,14 +46,22 @@ CREATE TABLE IF NOT EXISTS niveles(
     UNIQUE (anaquel_id, no_nivel)
 );
 
+CREATE SEQUENCE IF NOT EXISTS seq_codigo_inventario
+START WITH 1
+INCREMENT BY 1;
+
 CREATE TABLE IF NOT EXISTS ejemplares(
     id_ejemplar INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    codigo_inventario VARCHAR(30) UNIQUE NOT NULL,
+    codigo_inventario VARCHAR(30) UNIQUE NOT NULL
+        DEFAULT ('BIB-' || LPAD(nextval('seq_codigo_inventario')::TEXT, 6, '0')),
     libro_id INT NOT NULL REFERENCES libros(id_libro),
     estado_fisico VARCHAR(30) NOT NULL CHECK (estado_fisico IN ('nuevo', 'bueno', 'regular', 'deteriorado')),
     estado_sistema VARCHAR(30) NOT NULL DEFAULT 'disponible' CHECK (estado_sistema IN ('disponible', 'prestado', 'dado de baja', 'perdido', 'en mantenimiento')),
     nivel_id INT NOT NULL REFERENCES niveles(id_nivel) 
 );
+
+-- Vincular la secuencia a la columna automáticamente en caso de eliminar la tabla de ejemplares
+ALTER SEQUENCE seq_codigo_inventario OWNED BY ejemplares.codigo_inventario;
 
 CREATE TABLE IF NOT EXISTS prestamos(
     id_prestamo INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
